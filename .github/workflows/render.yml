@@ -41,11 +41,12 @@ jobs:
 
       # --dry-run renders every template, scripts included, and writes and runs
       # nothing. The prompt text, not the data key, is what --promptString
-      # matches.
+      # matches. 2>&1 keeps the render error as the last line of the
+      # log; on separate pipes the runner placed it inside the --verbose diff.
       - name: Render every template
         env:
           HOME: ${{ runner.temp }}/home
         run: |
           mkdir -p "$HOME"
           chezmoi init --source "$GITHUB_WORKSPACE" --promptString "1Password account address=ci@example.invalid" < /dev/null
-          chezmoi apply --dry-run --verbose < /dev/null
+          chezmoi apply --dry-run --verbose < /dev/null 2>&1
