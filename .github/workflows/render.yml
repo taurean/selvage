@@ -1,0 +1,51 @@
+name: render
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # chezmoi skips dot-prefixed and ignored source paths, so its own scan
+      # misses a dangling symlink in .github/ or tmp/.
+      - name: Find dangling symlinks
+        run: |
+          dangling=$(find . -path ./.git -prune -o -type l ! -exec test -e {} \; -print)
+          if [ -n "$dangling" ]; then
+            echo "Dangling symlinks in the source tree:"
+            echo "$dangling"
+            exit 1
+          fi
+
+      - name: Install chezmoi
+        env:
+          CHEZMOI_VERSION: 2.70.5
+          CHEZMOI_SHA256: f6b1be4caf2edec0addfde57a391c1c77ddf32bc2f57c8b594eac483ba30d2a1
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSLo "$RUNNER_TEMP/bin/chezmoi" "https://github.com/twpayne/chezmoi/releases/download/v$CHEZMOI_VERSION/chezmoi-darwin-arm64"
+          echo "$CHEZMOI_SHA256  $RUNNER_TEMP/bin/chezmoi" | shasum -a 256 -c
+          chmod +x "$RUNNER_TEMP/bin/chezmoi"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      # --dry-run renders every template, scripts included, and writes and runs
+      # nothing. The prompt text, not the data key, is what --promptString
+      # matches.
+      - name: Render every template
+        env:
+          HOME: ${{ runner.temp }}/home
+        run: |
+          mkdir -p "$HOME"
+          chezmoi init --source "$GITHUB_WORKSPACE" --promptString "1Password account address=ci@example.invalid" < /dev/null
+          chezmoi apply --dry-run --verbose < /dev/null
