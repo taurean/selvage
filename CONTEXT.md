@@ -40,6 +40,8 @@ chezmoi apply                               # installs the Brewfile, then mise's
 
 **Migrating a machine that ran symlink mode:** `chezmoi init --source ~/Developer/selvage` rewrites the config without `mode = "symlink"`, then `chezmoi diff` and `chezmoi apply` replace every file symlink with real files. Apply does not write through the old symlinks into the repo. `~/.local/share/chezmoi` is unused afterwards and can be removed.
 
+**CI renders, nothing more.** `.github/workflows/render.yml` runs on every PR and every push to `main`, on macOS. It fails on a dangling symlink anywhere in the tracked tree, then runs `chezmoi init` and `chezmoi apply --dry-run` against a temp `HOME`, which fails on any template that does not render, scripts included. It never sources the zsh files, runs the scripts, or installs anything, so a green check does not prove the shell works. `--promptString` matches the prompt text (`1Password account address`), not the data key.
+
 ---
 
 ## Repository layout
