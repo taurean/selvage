@@ -54,13 +54,16 @@ chezmoi apply                               # installs the Brewfile, then mise's
 
 ---
 
-## Pi archive
+## Pi and Hermes archives
 
-The Pi layout was removed on 2026-09-09. `dot_agents/`, `dot_pi/`, and `PACKAGE_URLS.md` are archived to `tmp/pi-archive-2026-09-09/` (gitignored); the tracked files also remain in git history before that commit. The pre-migration `~/.claude` state — including `hooks/herdr-agent-state.sh`, the original `settings.json`, and the vendor Cloudflare and goldfish skills — is archived to `tmp/claude-archive-2026-09-09/`.
+Pi and Hermes were retired on 2026-09-09, before this repository's history begins on 2026-09-30. Their archives are local, gitignored, and the only copy:
 
-Both archives are local and untracked. They are the only copy of the vendor skills and the herdr hook. If you clear `tmp/`, those are gone for good; everything else is recoverable from git history.
+- `tmp/pi-archive-2026-09-09/`: `dot_agents/`, `dot_pi/`, `PACKAGE_URLS.md`, and `root-AGENTS.md`
+- `tmp/hermes-disabled-2026-09-09/`: the disabled Hermes install
 
-The Pi permission package had several tokenizer-level gotchas (path tokens extracted from quoted strings, compound-command decomposition, `<opaque-bash-wrapper>` handling) that were documented here at length. None of them apply to Claude Code, and the package is no longer installed, so they were removed with the rest of the Pi content. The archived `config.json` still carries the rules if the history is ever needed.
+Clearing `tmp/` loses both for good; git history does not hold them. The pre-migration `~/.claude` archive (the herdr hook, the original `settings.json`, the vendor Cloudflare and goldfish skills) is already gone.
+
+The Pi permission package had several tokenizer-level gotchas (path tokens extracted from quoted strings, compound-command decomposition, `<opaque-bash-wrapper>` handling) that were documented here at length. None of them apply to Claude Code, and the package is no longer installed, so they were removed with the rest of the Pi content. The Pi archive still carries the package's rules if the history is ever needed.
 
 ---
 
