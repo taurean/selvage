@@ -79,6 +79,14 @@ The Pi permission package had several tokenizer-level gotchas (path tokens extra
 
 ---
 
+## Rex
+
+**The CLI lives inside the server bundle.** Rex installs `rex` at `~/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex` and puts that directory on PATH (`$REX_BIN_DIR`) only in its own terminals. `path.zsh` adds it so `rex` also works in Ghostty, Terminal.app, and scripts. `Versions/Current` follows Rex's updates. It isn't symlinked into `~/.local/bin`: before Rex is installed the link would dangle and break chezmoi (see above), while a missing PATH directory is harmless. Rex has no Homebrew cask; it comes from superlogical.com/rex/download.
+
+**Convention:** a session per project, a tab per task, extra panes in a tab for side work on that task. `dot_config/rex/init.lua` binds `ctrl+cmd+t` to ask for a task name and open a tab with that name in the current session.
+
+---
+
 ## Secrets
 
 **npm token.** `~/.npmrc` references `${NPM_TOKEN}` as an env var, not a raw token. `dot_zshrc.d/secrets.zsh` wraps `npm`, `npx`, and `pnpm` so the first call in a shell runs `op read` from the `Private` vault in 1Password and exports the token. Nothing fetches at shell startup; `BRAVE_API_KEY` and `DEEPGRAM_API_KEY` load only through `load-secrets`.
