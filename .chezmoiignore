@@ -2,7 +2,7 @@
 # covers only top-level markdown; markdown in subdirectories still deploys.
 *.md
 
-# Suede project files ([S11]). The manifest carries selvage's version and suede
+# Suede project files. The manifest carries selvage's version and suede
 # lineage; `suede task` writes the lockfile and node_modules. None deploy;
 # without these lines they would land in ~/. Dot-prefixed source entries are
 # skipped by chezmoi on its own and need no entry here.
@@ -16,7 +16,7 @@ node_modules/**
 # path is never removed.
 Brewfile
 
-# Scratch ([S4]). .gitignore and .chezmoiignore are independent: without this,
+# Scratch. .gitignore and .chezmoiignore are independent: without this,
 # tmp/ would deploy to ~/tmp/.
 tmp
 tmp/**

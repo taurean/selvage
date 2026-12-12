@@ -56,14 +56,9 @@ chezmoi apply                               # installs the Brewfile, then mise's
 
 ## Pi and Hermes archives
 
-Pi and Hermes were retired on 2026-09-09, before this repository's history begins on 2026-09-30. Their archives are local, gitignored, and the only copy:
+Pi and Hermes were retired on 2026-09-09, before this repository's history begins on 2026-09-30. Their archives sat in `tmp/` until 2026-12-07, when the owner removed them; they are gone, and git history never held them. `tmp/` now holds research notes only. The pre-migration `~/.claude` archive (the herdr hook, the original `settings.json`, the vendor Cloudflare and goldfish skills) is gone too.
 
-- `tmp/pi-archive-2026-09-09/`: `dot_agents/`, `dot_pi/`, `PACKAGE_URLS.md`, and `root-AGENTS.md`
-- `tmp/hermes-disabled-2026-09-09/`: the disabled Hermes install
-
-Clearing `tmp/` loses both for good; git history does not hold them. The pre-migration `~/.claude` archive (the herdr hook, the original `settings.json`, the vendor Cloudflare and goldfish skills) is already gone.
-
-The Pi permission package had several tokenizer-level gotchas (path tokens extracted from quoted strings, compound-command decomposition, `<opaque-bash-wrapper>` handling) that were documented here at length. None of them apply to Claude Code, and the package is no longer installed, so they were removed with the rest of the Pi content. The Pi archive still carries the package's rules if the history is ever needed.
+The Pi permission package had several tokenizer-level gotchas (path tokens extracted from quoted strings, compound-command decomposition, `<opaque-bash-wrapper>` handling) that were documented here at length. None of them apply to Claude Code, and the package is no longer installed, so they were removed with the rest of the Pi content.
 
 ---
 
@@ -75,7 +70,7 @@ The Pi permission package had several tokenizer-level gotchas (path tokens extra
 
 **Project pins.** mise reads `.nvmrc`, `.node-version`, and `package.json` for Node, and `package.json` for pnpm, only because the global config turns on `idiomatic_version_file_enable_tools`. It's off by default. Without it, every project silently runs the global `node` and `pnpm`.
 
-**Global tools with a different owner.** `claude` comes from Claude Code's native installer (`~/.local/bin`, self-updating) and `opencode` from Homebrew. Neither belongs in the mise config. Add a global tool by editing the source config. `mise use -g` writes the deployed copy, which drifts until `chezmoi re-add` ([S10]).
+**Global tools with a different owner.** `claude` comes from Claude Code's native installer (`~/.local/bin`, self-updating) and `opencode` from Homebrew. Neither belongs in the mise config. Add a global tool by editing the source config. `mise use -g` writes the deployed copy, which drifts until `chezmoi re-add`.
 
 ---
 
@@ -89,9 +84,9 @@ The Pi permission package had several tokenizer-level gotchas (path tokens extra
 
 ## Secrets
 
-**npm token.** `~/.npmrc` references `${NPM_TOKEN}` as an env var, not a raw token. `dot_zshrc.d/secrets.zsh` wraps `npm`, `npx`, and `pnpm` so the first call in a shell runs `op read` from the `Private` vault in 1Password and exports the token. Nothing fetches at shell startup; `BRAVE_API_KEY` and `DEEPGRAM_API_KEY` load only through `load-secrets`.
+**npm token.** `~/.npmrc` references `${NPM_TOKEN}` as an env var, not a raw token. `dot_zshrc.d/secrets.zsh.tmpl` wraps `npm`, `npx`, and `pnpm` so the first call in a shell runs `op read` from the `Private` vault in 1Password and exports the token. Nothing fetches at shell startup; `BRAVE_API_KEY` and `DEEPGRAM_API_KEY` load only through `load-secrets`.
 
-**Symptom:** a terminal opened to run a script (the Stardew Valley SMAPI launcher's `/tmp/open-smapi-terminal.command`) never runs it. **Cause:** a 1Password prompt at shell startup blocks the shell, and the launcher deletes the script after 10 seconds. **Fix:** never call `op` at startup; load secrets on first use, as `secrets.zsh` does.
+**Symptom:** a terminal opened to run a script (the Stardew Valley SMAPI launcher's `/tmp/open-smapi-terminal.command`) never runs it. **Cause:** a 1Password prompt at shell startup blocks the shell, and the launcher deletes the script after 10 seconds. **Fix:** never call `op` at startup; load secrets on first use, as `dot_zshrc.d/secrets.zsh.tmpl` does.
 
 **`op read` requires `--account` when multiple accounts are configured.** Without it, `op` errors with "multiple accounts found" — silently if `2>/dev/null` is set. Always pin the account explicitly. The account address is machine-local chezmoi data (`onePasswordAccount`, asked once by `chezmoi init` and stored in `~/.config/chezmoi/chezmoi.toml`), so it never enters the repo; `dot_zshrc.d/secrets.zsh.tmpl` reads it:
 
