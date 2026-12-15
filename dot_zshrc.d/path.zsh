@@ -7,6 +7,9 @@ export PATH="$HOME/.pyenv/shims:$HOME/.rbenv/shims:$HOME/.local/share/mise/shims
 # Custom user bins
 export PATH="$HOME/.local/bin:$PATH"
 
+# Rex CLI, inside the Rex server bundle (CONTEXT.md, Rex)
+export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:$PATH"
+
 # Tool-managed paths (installer-appended; do not reorder)
 export PATH="$HOME/.cache/lm-studio/bin:$PATH"
 export PATH="$HOME/.mavis/bin:$PATH"

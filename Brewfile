@@ -9,6 +9,7 @@ brew "gh"
 # Terminal & shell
 cask "ghostty"
 cask "font-monaspace"
+# Rex (Superlogical) has no Homebrew cask; download it from https://www.superlogical.com/rex/download
 
 # AI coding agents. claude comes from Claude Code's native installer instead.
 brew "anomalyco/tap/opencode"
