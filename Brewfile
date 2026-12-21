@@ -5,6 +5,9 @@
 # Dotfiles and repo
 brew "chezmoi"
 brew "gh"
+# Tangled's tap isn't on GitHub, so it needs its address.
+tap "tangled/tap", "https://tangled.org/tangled.org/homebrew-tap"
+brew "tangled/tap/tangled"
 
 # Terminal & shell
 cask "ghostty"
